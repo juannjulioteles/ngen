@@ -69,7 +69,7 @@ never hardcode copy, so editing that file updates the whole page.
 | Firm logos in the strip | `strip.firms[n].logo` | Names shown as text |
 | Production domain | `url` | Vercel's production URL |
 
-Once both a date and a venue are set, the page also emits Event structured data for search.
+Once a date and a location (venue or city) are set, the page also emits Event structured data for search.
 
 Images go in `public/` (or come from ngennetwork.org, allowed in `next.config.ts`) and are
 referenced as `{ src, alt, width, height }`; they are served as AVIF/WebP through `next/image`.
