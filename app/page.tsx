@@ -29,10 +29,11 @@ export default function Home() {
   );
 }
 
-/** Structured data for search, emitted only once date and venue are set. */
+/** Structured data for search, emitted only once a date and a location are set. */
 function EventJsonLd() {
   const { event, org } = site;
-  if (!event.startsAt || !event.venue) return null;
+  const place = event.venue ?? event.city;
+  if (!event.startsAt || !place) return null;
 
   const data = {
     "@context": "https://schema.org",
@@ -42,7 +43,7 @@ function EventJsonLd() {
     startDate: event.startsAt,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@type": "Place", name: event.venue, address: event.city ?? undefined },
+    location: { "@type": "Place", name: place, address: event.city ?? undefined },
     organizer: { "@type": "Organization", name: org.fullName, url: org.url },
     url: siteUrl,
   };
